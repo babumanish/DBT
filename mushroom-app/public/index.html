@@ -1,0 +1,73 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Mushroom Sales</title>
+  <link rel="stylesheet" href="/styles.css">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+  <div class="app">
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="logo">🍄</div>
+        <div class="title">FarmTrack</div>
+      </div>
+      <nav>
+        <a href="#/" data-route="/" class="nav-item active">Dashboard</a>
+        <a href="#/sales" data-route="/sales" class="nav-item">Sales Record</a>
+        <a href="#/expenses" data-route="/expenses" class="nav-item">Expenses</a>
+        <a href="#/customers" data-route="/customers" class="nav-item">Customers</a>
+      </nav>
+      <div class="signout muted">Sign Out</div>
+    </aside>
+
+    <main class="main">
+      <header class="main-header">
+        <div class="greeting">Hello, Farmer 👋</div>
+        <div id="header-meta" class="muted">Here's what's happening on your farm today.</div>
+      </header>
+
+      <div id="view" class="view">
+        <!-- dashboard placeholder -->
+        <div id="dashboard" class="grid">
+          <div class="card rate-card">
+            <h3>Today's Market Rate</h3>
+            <div id="rate-desc" class="muted">Rate not set yet. Enter today's price:</div>
+            <div class="rate-input-row">
+              <input type="number" id="today_rate" step="any" min="0" placeholder="0.00">
+              <button id="setRate">Set</button>
+            </div>
+          </div>
+
+          <div class="card small">
+            <h4>Today's Sales</h4>
+            <div class="big" id="today_sales">₹0</div>
+            <div class="muted" id="today_qty">0 kg sold</div>
+          </div>
+
+          <div class="card small">
+            <h4>Monthly Revenue</h4>
+            <div class="big" id="monthly_revenue">₹0</div>
+            <div class="muted">This month</div>
+          </div>
+
+          <div class="card small">
+            <h4>Net Profit</h4>
+            <div class="big" id="net_profit">₹0</div>
+            <div class="muted">After expenses</div>
+          </div>
+
+        </div>
+
+        <div class="card" id="chartCard">
+          <canvas id="chart" height="120"></canvas>
+        </div>
+      </div>
+
+    </main>
+  </div>
+  <script src="/app.js"></script>
+</body>
+</html>

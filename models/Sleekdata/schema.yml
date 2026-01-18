@@ -1,0 +1,81 @@
+version: 2
+
+sources:
+  - name: L1_LANDING
+    database: SLEEKMART_OMS
+    schema: L1_LANDING
+    tables:
+      - name: CUSTOMERS
+      - name: ORDERS
+      - name: ORDER_ITEMS
+
+  - name: TRAINING
+    database: SLEEKMART_OMS
+    schema: TRAINING
+    tables:
+      - name: sales_uk
+      - name: sales_us
+      - name: sales_india
+
+models:
+  - name: customers_stg
+    description: "Staging layer for customers - L2_PROCESSING"
+    columns:
+      - name: CustomerID
+        description: "Primary key for customer"
+        data_tests:
+          - unique
+          - not_null
+      - name: CustomerName
+        description: "Full name of the customer"
+
+  - name: orders_stg
+    description: "Staging layer for orders - L2_PROCESSING"
+    columns:
+      - name: OrderID
+        description: "Primary key for order"
+        data_tests:
+          - unique
+          - not_null
+      - name: CustomerID
+        description: "Foreign key to customer"
+
+  - name: orderitems_stg
+    description: "Staging layer for order items - L2_PROCESSING"
+    columns:
+      - name: OrderItemID
+        description: "Primary key for order item"
+        data_tests:
+          - unique
+          - not_null
+
+  - name: orders_fact
+    description: "Fact table for orders - L2_PROCESSING"
+    columns:
+      - name: OrderID
+        description: "Primary key"
+        data_tests:
+          - unique
+          - not_null
+      - name: CustomerID
+        description: "Foreign key to customer"
+
+  - name: customerrevenue
+    description: "Customer revenue aggregation - L3_CONSUMPTION"
+    columns:
+      - name: CustomerID
+        description: "Primary key"
+        data_tests:
+          - unique
+          - not_null
+      - name: Revenue
+        description: "Total revenue for customer"
+
+  - name: profit_us
+    description: "US profit analysis - TRAINING schema"
+
+  - name: profit_uk
+    description: "UK profit analysis - TRAINING schema"
+
+  - name: profit_india
+    description: "India profit analysis - TRAINING schema"

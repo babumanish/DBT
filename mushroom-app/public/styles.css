@@ -1,0 +1,27 @@
+*{box-sizing:border-box}
+body{font-family:Inter,Arial,Helvetica,sans-serif;background:#f1f6f4;margin:0;color:#163a2c}
+.app{display:flex;min-height:100vh}
+.sidebar{width:220px;background:linear-gradient(135deg,#15A65A,#2F855A);color:#fff;padding:18px;display:flex;flex-direction:column}
+.brand{display:flex;align-items:center;gap:10px;margin-bottom:18px}
+.logo{font-size:22px}
+.title{font-weight:700;font-size:18px}
+.nav-item{display:block;padding:10px;border-radius:8px;color:rgba(255,255,255,0.9);text-decoration:none;margin-bottom:6px}
+.nav-item:hover{background:rgba(255,255,255,0.06)}
+.nav-item.active{background:rgba(0,0,0,0.12)}
+.signout{margin-top:auto;opacity:0.9}
+.main{flex:1;padding:18px}
+.main-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}
+.muted{color:#6b8f7a}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin-bottom:12px}
+.card{background:#fff;padding:14px;border-radius:12px;box-shadow:0 4px 10px rgba(6,38,21,0.06)}
+.rate-card .rate-input-row{display:flex;gap:8px;margin-top:10px}
+.rate-input-row input{flex:1;padding:10px;border-radius:8px;border:1px solid #e6f0ea}
+.rate-input-row button{background:#fff;color:#2f855a;border:none;padding:8px 12px;border-radius:8px}
+.small .big{font-size:20px;font-weight:700}
+.card h3,h4{margin:0 0 8px 0}
+.card .muted{font-size:13px;color:#6b8f7a}
+#chart{width:100%}
+.sale-row{padding:8px;border-bottom:1px dashed #f0f0f0}
+.row input, .row select, textarea{padding:8px;border:1px solid #e8eee8;border-radius:8px}
+button{background:#2f855a;color:white;border:none;padding:8px 12px;border-radius:8px}
+@media (max-width:720px){.sidebar{width:64px;padding:12px}.title{display:none}.app{flex-direction:column}.main{padding:12px}}
