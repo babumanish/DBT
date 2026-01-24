@@ -6,8 +6,11 @@ sources:
     schema: L1_LANDING
     tables:
       - name: CUSTOMERS
+        identifier: customers
       - name: ORDERS
+        identifier: orders
       - name: ORDER_ITEMS
+        identifier: orderitems
 
   - name: TRAINING
     database: SLEEKMART_OMS
@@ -79,3 +82,4 @@ models:
 
   - name: profit_india
     description: "India profit analysis - TRAINING schema"
+ 

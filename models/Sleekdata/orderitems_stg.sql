@@ -7,4 +7,4 @@ SELECT
     Quantity * UnitPrice AS TotalPrice,
     Updated_at
 FROM
-    L1_LANDING.ORDERITEMS
+    {{ source('L1_LANDING', 'ORDER_ITEMS') }}
