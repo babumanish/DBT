@@ -56,3 +56,6 @@ models:
       orders_fact:
         +schema: L2_PROCESSING
         +materialized: table
+      salestarget:
+        +schema: L3_CONSUMPTION
+        +materialized: table

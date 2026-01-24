@@ -18,4 +18,4 @@ SELECT
     Updated_at,
     current_timestamp as dbt_updated_at
 FROM
-    L1_LANDING.ORDERS
+    {{ source('L1_LANDING', 'ORDERS') }}
